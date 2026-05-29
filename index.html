@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mostafa & Lamar</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+      font-family:Arial,sans-serif;
+      overflow:hidden;
+    }
+
+    .card{
+      text-align:center;
+      background:rgba(255,255,255,0.15);
+      padding:40px;
+      border-radius:20px;
+      backdrop-filter:blur(10px);
+      color:white;
+      width:90%;
+      max-width:500px;
+      box-shadow:0 0 20px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      font-size:48px;
+      margin-bottom:20px;
+    }
+
+    p{
+      font-size:20px;
+      line-height:1.6;
+    }
+
+    .heart{
+      font-size:70px;
+      animation:beat 1s infinite;
+      margin:20px 0;
+    }
+
+    @keyframes beat{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.2);}
+      100%{transform:scale(1);}
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .lock-screen{
+      text-align:center;
+      color:white;
+    }
+
+    input{
+      padding:10px;
+      border:none;
+      border-radius:10px;
+      margin-top:10px;
+      width:200px;
+    }
+
+    button{
+      padding:10px 15px;
+      border:none;
+      border-radius:10px;
+      margin-top:10px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="lock-screen" id="lock">
+    <h2>Enter Password to Continue</h2>
+    <input type="password" id="pass" placeholder="Password" />
+    <br/>
+    <button onclick="checkPass()">Enter</button>
+  </div>
+
+  <div class="card hidden" id="content">
+    <h1>Mostafa & Lamar</h1>
+
+    <div class="heart">❤️</div>
+
+    <p>
+      This page is dedicated to Lamar.<br>
+      You are the most important person in my life.<br>
+      Every moment with you matters.
+    </p>
+  </div>
+
+  <script>
+    const password = "lamar123";
+
+    function checkPass(){
+      const input = document.getElementById("pass").value;
+
+      if(input === password){
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("content").classList.remove("hidden");
+      } else {
+        alert("Wrong password. Try again.");
+      }
+    }
+  </script>
+
+</body>
+</html>
